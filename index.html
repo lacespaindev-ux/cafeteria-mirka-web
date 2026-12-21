@@ -54,19 +54,42 @@ body.menu{overflow:hidden}
 #menu .foot a{text-decoration:none;border-bottom:1px solid var(--line)}
 section,.block{scroll-margin-top:84px}
 
-.hero{padding-block:clamp(22px,4vw,64px) clamp(36px,7vw,96px)}
-.hero p.lead{margin-top:18px;max-width:34ch;font-size:1.15rem;color:var(--dim)}
-.hero .links{margin-top:26px;display:flex;gap:28px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .link{font-size:.95rem;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;transition:opacity .2s}
 .link:hover{opacity:.55}
+:root{--tint:#f1ece3}
+.hero{background:var(--tint);min-height:calc(100svh - 104px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:clamp(28px,6vw,64px) var(--pad) calc(clamp(40px,8vw,80px) + 40px);position:relative}
+.hero .state{font-size:.88rem;gap:9px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.hero .state small{font-size:.88rem}
+.logo{width:min(80vw,460px);height:auto;color:var(--ink);margin-top:clamp(14px,4vw,34px);animation:logoin 1.1s .1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes logoin{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.cue{position:absolute;left:50%;bottom:calc(40px + clamp(14px,3vw,28px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+.cue i{width:1px;height:26px;background:currentColor;animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.logo,.cue i{animation:none}}
 
-.hero-top{display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:12px}
-.hero-top h1{margin:0;font-size:clamp(2.6rem,12.5vw,8rem);flex:none;position:relative;z-index:1}
-.blend{margin:0 calc(-.5*var(--pad)) 0 -3vw;flex:0 0 53%;max-width:480px;position:relative}
-.blend img{display:block;width:100%;height:auto;transform:rotate(-5deg);filter:drop-shadow(0 18px 14px rgba(70,40,25,.22))}
-@media(min-width:900px){.blend{margin-right:0;flex-basis:44%}}
-
-section.block{border-top:1px solid var(--line);padding-block:clamp(56px,9vw,112px)}
+section.block,footer{position:relative;background:var(--bg);margin-top:-40px;border-radius:40px 40px 0 0;box-shadow:0 -14px 30px -22px rgba(60,40,25,.25)}
+section.block{padding-block:calc(clamp(56px,9vw,112px) + 40px) clamp(56px,9vw,112px)}
+section.block.tint{background:var(--tint)}
+.tint .card{background:var(--bg);--line:#e4ded5}
+.reviews .score{display:flex;align-items:center;gap:18px;margin:30px 0 18px}
+.reviews .big{font:400 clamp(3.6rem,9vw,5.2rem)/1 var(--serif);letter-spacing:-.05em}
+.reviews .score p{font-size:.85rem;color:var(--dim);margin-top:2px}
+.stars{color:#c9922e;letter-spacing:.12em;font-size:1.05rem;line-height:1}
+.bars{display:grid;gap:7px;max-width:340px;margin-bottom:30px}
+.bars div{display:grid;grid-template-columns:12px 1fr 30px;align-items:center;gap:12px;font-size:.78rem;color:var(--dim)}
+.bars b{height:5px;border-radius:9px;background:#e4ddd0;overflow:hidden;display:block}
+.bars i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.rtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 10px;scroll-padding-inline:var(--pad)}
+.rtrack::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 min(82%,330px);scroll-snap-align:start;margin:0;background:var(--bg);border-radius:26px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:16px}
+.rcard blockquote{margin:0;font-family:var(--serif);font-size:1.12rem;line-height:1.45;letter-spacing:-.01em;flex:1}
+.rcard figcaption{font-size:.88rem;display:flex;flex-direction:column;gap:2px}
+.rcard figcaption span{font-size:.74rem;color:var(--dim);letter-spacing:.04em}
+.reviews .hint{margin-top:10px}
+@media(min-width:900px){.rtrack{margin:0;padding-inline:0}}
+footer{margin-top:-40px;padding-top:calc(44px + 40px);background:var(--bg);border-top:0}
 .split>div{min-width:0}
 .eyebrow{display:block;margin-bottom:16px}
 .split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,6vw,96px)}
@@ -114,7 +137,7 @@ dl.hours dd{margin:0;font-variant-numeric:tabular-nums}
 dl.hours div.hoy dt{color:var(--ink)}
 dl.hours div.hoy dt::after{content:" · hoy";color:var(--accent)}
 dl.hours div.hoy dd{font-weight:600}
-footer{border-top:1px solid var(--line);padding-block:44px 52px;color:var(--dim);font-size:.82rem}
+footer{padding-bottom:52px;color:var(--dim);font-size:.82rem}
 footer .wrap{display:grid;gap:26px;justify-items:start}
 footer .fb{font:400 2rem/1 var(--serif);letter-spacing:-.04em;color:var(--ink);text-decoration:none}
 .soc{display:flex;gap:12px}
@@ -223,7 +246,7 @@ dialog::backdrop{background:rgba(31,27,24,.4)}
 <header>
   <div class="wrap">
     <a class="brand" href="#" aria-label="Cafetería Mirka, inicio">mirka.</a>
-    <div class="hr"><a class="state" href="#visita" id="state"><i></i><span id="estado">Horario</span><small id="hasta"></small></a><button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
+    <div class="hr"><button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div>
   </div>
 </header>
 
@@ -232,6 +255,7 @@ dialog::backdrop{background:rgba(31,27,24,.4)}
     <a href="#carta">Ver la carta</a>
     <a href="#reservar">Reservar mesa</a>
     <a href="#encargos">Hacer un encargo</a>
+    <a href="#resenas">Opiniones</a>
     <a href="#visita">Cómo llegar</a>
   </nav>
   <div class="foot">
@@ -242,13 +266,12 @@ dialog::backdrop{background:rgba(31,27,24,.4)}
 </div>
 
 <main>
-  <section class="hero wrap">
+  <section class="hero" id="inicio">
+    <h1 class="sr">Cafetería Mirka</h1>
     <p class="label">Pedro Duro · Gijón</p>
-    <div class="hero-top">
-      <h1>Cafetería<br>Mirka</h1>
-      <figure class="blend"><img src="tiramisu.webp" width="704" height="465" alt="Porción de tiramisú" fetchpriority="high"></figure>
-    </div>
-    <p class="lead">Café, cocina casera, crepes y algo dulce. En el centro de Gijón.</p>
+    <a class="state" href="#visita" id="state"><i></i><span id="estado">Horario</span><small id="hasta"></small></a>
+    <svg class="logo" viewBox="0 0 1092 652" role="img" aria-label="Logotipo de Cafetería Mirka"><path fill="currentColor" fill-rule="evenodd" d="M455.5,596.9C440.7,595.9 407.4,592.4 406.1,591.6C405.7,591.3 399.3,590.4 392.0,589.5C378.6,588.0 357.2,583.5 336.0,577.8C329.7,576.2 321.1,573.9 317.0,572.9C305.0,569.9 272.0,558.0 262.3,553.2C259.1,551.6 254.7,549.7 252.5,549.0C240.9,545.2 205.4,524.8 185.9,510.7C156.2,489.2 127.9,459.7 111.9,433.5C99.6,413.3 87.5,383.1 84.6,365.0C80.2,337.4 80.2,329.8 84.6,301.0C95.7,229.2 151.4,167.3 249.9,117.3C260.0,112.2 269.0,108.0 269.8,108.0C270.6,108.0 273.5,106.8 276.4,105.4C279.2,104.0 285.3,101.5 290.0,99.8C328.0,86.3 327.9,86.3 355.5,79.3C381.8,72.6 399.1,68.9 411.5,67.4C418.6,66.6 427.2,65.3 430.5,64.5C450.4,60.0 517.4,56.4 560.8,57.4C598.9,58.3 654.6,62.0 662.0,64.1C663.9,64.6 674.0,66.2 684.5,67.6C694.9,69.0 706.7,70.9 710.7,72.0C714.8,73.1 722.9,74.6 728.8,75.5C734.7,76.4 742.2,77.8 745.5,78.6C768.0,84.2 783.1,88.1 787.0,89.5C789.5,90.4 794.7,91.7 798.6,92.5C802.5,93.2 808.3,95.0 811.6,96.3C814.8,97.7 820.4,99.6 824.0,100.6C827.6,101.5 832.6,103.3 835.1,104.6C837.6,105.8 842.5,107.6 846.0,108.5C849.5,109.4 854.2,111.2 856.5,112.5C858.7,113.7 862.3,115.3 864.5,116.0C873.3,118.7 915.0,140.2 928.0,148.8C992.3,191.3 1007.2,235.5 969.7,273.0C957.3,285.4 949.3,290.6 934.0,296.0C917.6,301.8 903.2,302.4 894.3,297.7C886.3,293.6 883.0,294.0 876.7,300.0C863.5,312.6 853.6,318.1 842.6,318.8C830.3,319.5 822.8,316.0 819.6,308.1C816.8,301.0 811.0,300.4 804.1,306.4C802.1,308.2 797.4,311.4 793.5,313.5C786.9,317.2 786.0,317.5 777.9,317.5C767.0,317.5 762.2,314.9 759.4,307.3C755.9,297.7 752.8,296.9 744.9,303.8C742.5,306.0 738.5,308.7 736.0,310.0C733.5,311.2 730.3,313.1 728.9,314.1C725.5,316.5 708.8,321.0 703.5,321.0C691.9,321.0 680.8,315.7 671.3,305.6C664.3,298.3 663.7,297.2 661.6,287.8C660.1,281.3 651.6,285.9 646.6,295.9C640.7,307.5 633.8,316.7 629.4,318.8C625.1,320.8 620.2,318.8 617.4,314.0C614.2,308.7 609.7,308.8 600.9,314.3C594.1,318.5 584.7,318.9 578.8,315.2C570.2,309.8 570.2,292.2 578.8,276.9C585.2,265.7 583.6,264.0 566.0,263.5C549.8,263.0 550.8,262.5 536.0,277.5C503.9,310.1 479.4,323.6 463.5,317.6C458.1,315.5 455.2,312.1 454.3,306.7C453.0,298.2 449.4,297.5 440.2,303.8C415.5,320.9 392.3,324.5 384.5,312.6C378.3,303.2 388.4,287.9 438.0,231.9C442.7,226.5 449.9,218.1 454.0,213.0C458.1,207.9 463.2,201.8 465.3,199.3C467.3,196.9 469.8,193.4 470.7,191.7C471.6,189.9 473.3,187.1 474.6,185.5C477.3,181.9 481.0,173.6 481.0,171.0C481.0,166.2 473.3,165.3 465.3,169.3C462.7,170.6 459.4,172.1 458.0,172.5C454.8,173.4 440.5,182.8 431.6,189.8C426.5,193.9 424.3,196.4 422.9,199.9C421.8,202.4 419.8,206.8 418.5,209.5C417.1,212.2 415.3,216.4 414.6,218.7C413.8,221.0 411.7,225.1 409.8,227.8C408.0,230.6 404.7,235.8 402.5,239.5C383.4,271.0 350.2,307.9 333.5,316.2C320.6,322.7 315.4,323.1 310.1,318.1C306.2,314.5 306.1,310.9 309.5,302.0C317.4,281.6 361.8,227.6 389.0,205.4C414.9,184.3 417.7,180.6 414.1,172.4C410.6,164.7 406.1,164.2 393.5,170.4C373.0,180.4 339.5,212.9 306.2,255.0C299.4,263.5 291.8,273.0 289.2,276.1C286.6,279.2 282.7,284.1 280.5,287.0C263.8,308.9 257.4,315.1 245.2,320.7C235.2,325.4 229.0,326.5 219.8,325.2C196.5,322.1 181.6,302.6 187.4,282.7C189.6,275.0 193.2,271.0 197.7,271.0C206.0,271.0 209.1,276.7 206.4,287.0C203.5,298.2 206.0,304.2 215.4,308.6C232.0,316.4 241.8,309.5 276.3,265.9C321.6,208.7 350.5,179.8 379.0,163.0C397.1,152.4 416.2,151.8 423.6,161.6C431.5,172.0 432.2,172.0 447.3,164.0C462.9,155.8 476.5,153.1 487.3,156.1C494.5,158.1 497.2,168.1 492.8,176.5C489.0,183.9 483.7,192.1 477.8,199.8C471.0,208.8 469.2,211.0 452.5,230.5C438.7,246.6 426.4,261.2 422.5,266.0C413.0,277.7 408.2,283.8 406.0,287.1C404.6,289.1 402.3,292.5 400.9,294.6C396.8,300.6 396.5,303.6 399.5,306.6C402.9,309.9 407.5,309.3 418.1,303.9C422.3,301.7 426.1,300.0 426.6,300.0C427.1,300.0 429.7,298.5 432.5,296.6C435.2,294.8 442.0,290.3 447.5,286.7C459.2,279.0 465.7,273.0 469.8,265.7C474.3,257.8 490.1,237.0 494.8,232.8C501.8,226.5 511.0,228.3 511.0,235.8C511.0,239.0 509.6,241.3 502.0,250.0C498.9,253.6 495.5,257.9 494.4,259.5C493.4,261.1 489.6,266.6 485.9,271.5C482.3,276.4 478.3,282.5 477.1,285.0C476.0,287.5 474.1,290.9 473.1,292.5C469.6,297.9 470.0,304.7 473.7,306.1C479.8,308.4 515.3,285.9 530.3,270.2C537.8,262.3 537.9,260.1 531.0,252.5C526.6,247.7 526.0,246.4 526.0,242.6C526.0,233.2 534.9,226.5 547.5,226.5C559.3,226.5 565.0,231.0 565.0,240.4C565.0,242.2 565.8,244.8 566.9,246.1C568.7,248.4 568.7,248.4 581.6,247.1C588.7,246.4 598.1,245.1 602.5,244.3C614.3,242.1 620.0,243.5 620.0,248.7C620.0,252.5 618.3,254.7 611.9,259.4C604.3,265.0 595.0,276.4 590.4,285.9C584.8,297.6 584.6,303.8 589.8,305.9C593.2,307.3 595.2,306.7 603.6,301.4C629.5,285.0 639.4,274.3 652.0,249.0C653.8,245.4 656.5,240.9 658.0,239.0C659.5,237.1 661.5,233.8 662.4,231.6C664.0,227.7 665.5,225.2 674.7,210.7C693.6,181.0 709.2,163.2 723.5,155.1C739.5,145.9 752.3,150.1 750.6,163.8C749.4,172.9 731.3,198.6 714.8,214.7C710.2,219.1 705.0,224.3 703.3,226.1C701.5,228.0 698.7,230.7 697.0,232.2C690.6,237.9 696.8,238.7 707.0,233.5C710.9,231.6 716.5,229.3 719.5,228.5C733.7,224.9 748.0,232.8 748.0,244.3C748.0,257.4 714.6,283.4 692.0,288.0C684.0,289.6 681.3,292.9 684.0,298.0C685.3,300.3 700.0,306.0 704.9,306.0C714.1,306.0 730.3,299.4 744.4,290.1C746.5,288.7 750.6,286.1 753.4,284.3C760.7,279.7 768.5,272.6 773.1,266.4C784.1,251.4 797.1,240.3 811.6,233.3C821.5,228.5 821.5,228.5 832.5,228.5C845.3,228.5 849.0,229.6 856.0,235.1C863.3,240.9 862.7,246.1 854.3,249.1C851.6,250.0 850.3,249.7 844.8,247.1C828.4,239.3 814.0,244.2 794.3,264.2C782.7,275.9 781.9,277.0 777.0,287.1C771.6,298.2 772.0,303.7 778.1,305.9C785.3,308.4 816.7,285.8 830.1,268.4C837.2,259.2 844.7,256.6 849.2,261.8C852.6,265.6 852.3,267.5 846.7,275.7C835.5,291.9 832.8,301.0 837.9,305.1C839.2,306.1 841.6,307.0 843.2,307.0C847.2,307.0 860.1,299.4 869.3,291.5C882.4,280.4 883.5,280.1 893.8,285.0C903.3,289.5 906.8,290.2 913.6,288.9C926.9,286.4 935.2,283.0 944.2,276.3C988.0,243.9 981.5,202.8 926.5,162.8C919.4,157.6 910.8,151.9 907.5,150.0C892.2,141.6 879.9,135.1 877.8,134.4C876.5,134.1 872.8,132.4 869.5,130.7C860.4,126.1 833.7,115.5 819.5,110.8C816.2,109.7 809.9,107.5 805.5,105.9C801.1,104.3 793.5,102.1 788.5,101.0C783.5,99.9 777.2,98.2 774.4,97.1C771.6,96.0 765.4,94.4 760.7,93.6C756.0,92.8 748.6,91.0 744.3,89.7C740.0,88.3 731.3,86.5 725.0,85.6C718.7,84.6 709.9,83.0 705.5,82.0C695.9,79.7 687.7,78.4 675.0,77.0C669.8,76.5 662.6,75.6 659.0,75.0C637.3,71.6 630.0,70.8 613.7,70.0C575.1,68.1 545.6,67.8 510.0,69.0C474.5,70.1 468.4,70.6 440.0,74.9C432.6,76.0 422.0,77.4 416.5,78.0C411.0,78.5 401.3,80.3 395.0,81.9C388.7,83.5 380.1,85.4 376.0,86.0C371.9,86.7 365.6,88.3 362.0,89.6C358.4,90.8 352.9,92.3 349.6,92.9C343.6,94.0 322.3,100.7 313.5,104.2C310.8,105.3 304.0,107.9 298.5,110.0C275.1,118.8 257.1,127.3 235.0,139.9C217.1,150.1 214.4,151.7 209.9,155.1C207.3,157.0 199.7,162.6 192.9,167.5C152.1,197.2 121.4,236.7 107.9,276.9C103.4,290.1 101.6,299.9 100.0,319.0C94.9,381.9 128.0,444.9 192.5,494.6C223.8,518.7 277.9,544.8 321.8,557.0C327.4,558.6 334.8,560.8 338.3,561.9C341.7,563.0 346.3,564.2 348.5,564.5C350.7,564.9 357.4,566.5 363.5,568.0C369.6,569.6 381.6,571.8 390.3,573.0C399.0,574.1 406.6,575.3 407.3,575.5C410.5,576.6 442.7,580.1 457.7,581.0C483.0,582.5 547.9,582.2 577.0,580.5C602.9,579.0 610.2,578.2 625.8,575.5C630.6,574.7 641.6,573.4 650.2,572.5C663.5,571.3 680.2,568.6 682.0,567.5C682.3,567.3 687.7,566.4 694.0,565.5C700.3,564.6 710.9,562.6 717.5,561.0C724.1,559.4 732.4,557.6 736.0,557.0C739.6,556.4 746.8,554.6 752.0,553.0C757.2,551.4 767.1,548.5 774.0,546.6C809.6,536.6 836.0,526.5 866.0,511.5C925.3,481.8 952.6,447.4 941.1,417.1C934.9,400.7 910.8,381.3 886.9,373.5C883.9,372.5 879.8,370.9 877.7,369.8C871.7,366.8 839.7,359.1 826.5,357.5C780.5,351.9 715.6,354.2 688.0,362.5C683.6,363.8 676.7,365.3 672.8,365.9C668.8,366.5 663.5,367.6 661.0,368.5C658.5,369.4 652.5,371.2 647.6,372.6C642.7,374.0 637.0,376.0 635.0,377.0C633.0,378.0 628.2,379.8 624.4,381.0C620.6,382.2 615.7,384.2 613.5,385.5C611.3,386.7 607.7,388.3 605.5,389.0C603.3,389.7 596.5,393.3 590.5,397.0C584.5,400.7 578.4,404.3 577.0,405.0C573.7,406.8 564.3,415.6 560.9,420.4C557.9,424.5 557.1,429.5 559.0,433.0C560.8,436.4 573.2,443.0 579.6,444.0C596.1,446.5 601.8,447.2 616.5,448.5C656.6,452.1 734.8,448.0 768.0,440.5C773.8,439.3 781.6,437.7 785.5,437.0C800.6,434.6 830.4,422.6 835.8,416.7C841.8,410.3 835.9,403.6 821.1,399.9C804.8,395.8 747.4,398.1 720.8,403.9C718.4,404.4 712.2,405.2 707.0,405.5C701.8,405.9 694.0,407.1 689.8,408.2C680.6,410.5 676.7,409.5 676.2,404.8C675.7,400.7 679.2,399.0 690.7,397.9C702.2,396.8 723.0,393.3 726.3,392.1C733.2,389.5 787.6,386.9 811.0,388.1C831.2,389.1 836.0,390.0 847.7,395.6C864.2,403.4 866.0,411.2 854.1,422.2C844.3,431.3 817.9,442.8 799.5,446.1C796.2,446.7 790.6,448.0 787.0,449.0C783.4,450.1 774.9,451.6 768.0,452.5C761.1,453.4 747.4,455.2 737.5,456.5C697.7,461.8 615.3,462.4 594.9,457.6C591.4,456.7 583.1,455.1 576.5,453.9C548.4,448.8 535.4,435.3 543.1,419.3C549.7,405.6 584.5,381.9 610.1,373.5C613.1,372.5 617.6,370.7 620.2,369.4C622.8,368.1 628.4,366.1 632.6,364.9C636.8,363.7 643.1,361.8 646.4,360.5C649.8,359.2 657.5,357.2 663.5,356.0C669.5,354.8 677.6,353.0 681.5,352.0C687.7,350.3 697.1,348.8 720.5,345.9C724.4,345.5 731.3,344.5 736.0,343.9C745.7,342.5 790.2,342.5 802.0,343.9C833.0,347.7 851.5,350.5 858.0,352.5C862.1,353.8 868.9,355.6 873.0,356.6C877.1,357.5 882.5,359.3 885.0,360.5C887.5,361.7 892.0,363.5 895.0,364.5C924.3,374.1 954.8,400.8 959.4,420.9C969.1,463.6 924.9,505.3 831.5,541.7C817.3,547.3 801.2,553.0 792.5,555.6C788.1,556.9 780.5,559.4 775.5,561.0C770.5,562.6 763.3,564.6 759.3,565.4C755.3,566.3 749.5,567.9 746.3,569.0C743.1,570.2 734.6,572.2 727.4,573.5C720.2,574.8 712.0,576.5 709.2,577.4C706.4,578.2 699.2,579.6 693.3,580.5C687.4,581.4 676.9,583.2 670.0,584.5C663.1,585.8 651.0,587.6 643.0,588.5C628.0,590.1 601.2,593.7 597.6,594.5C585.6,597.3 488.3,598.9 455.5,596.9ZM336.2,301.0C348.6,293.2 372.1,266.8 389.4,241.2C397.7,228.9 399.2,224.0 394.6,224.0C392.2,224.0 375.8,240.1 367.4,250.8C365.3,253.4 360.6,258.6 356.9,262.5C346.4,273.4 327.0,298.1 327.0,300.5C327.0,305.0 329.7,305.1 336.2,301.0ZM690.5,277.5C694.9,276.0 699.9,273.7 701.5,272.5C703.1,271.3 706.8,269.1 709.5,267.7C717.8,263.5 728.0,253.0 728.0,248.7C728.0,241.3 717.7,242.4 701.5,251.4C687.8,259.0 671.7,269.5 669.4,272.3C662.2,280.9 672.9,283.5 690.5,277.5ZM552.4,243.1C554.1,241.2 554.1,241.0 551.6,238.6C548.6,235.5 546.7,235.3 544.0,238.0C541.6,240.4 541.5,241.4 543.6,243.4C545.7,245.6 550.3,245.4 552.4,243.1ZM707.0,207.8C710.9,204.3 715.7,199.5 717.6,197.0C719.5,194.5 723.0,190.0 725.5,187.0C739.1,170.5 741.2,164.0 733.1,164.0C727.6,164.0 694.0,204.4 694.0,211.0C694.0,216.1 698.9,214.9 707.0,207.8Z"/></svg>
+    <a class="cue" href="#carta"><span>La carta</span><i aria-hidden="true"></i></a>
   </section>
 
   <section class="block" id="carta" >
@@ -308,7 +331,7 @@ dialog::backdrop{background:rgba(31,27,24,.4)}
     </div>
   </section>
 
-  <section class="block book" id="reservar">
+  <section class="block book tint" id="reservar">
     <div class="wrap split">
       <div>
         <span class="label eyebrow">Mesa</span><h2>Reservar</h2>
@@ -391,13 +414,30 @@ dialog::backdrop{background:rgba(31,27,24,.4)}
     </div>
   </section>
 
+  <section class="block tint reviews" id="resenas">
+    <div class="wrap split">
+      <div>
+        <span class="label eyebrow">Opiniones</span>
+        <h2>Lo que dicen en Google</h2>
+        <div class="score"><div class="big">4,6</div><div><div class="stars" aria-label="4,6 de 5">★★★★★</div><p>466 reseñas en Google Maps</p></div></div>
+        <div class="bars" aria-label="Reseñas por estrellas"><div><span>5</span><b><i style="width:77.7%"></i></b><em>362</em></div><div><span>4</span><b><i style="width:13.3%"></i></b><em>62</em></div><div><span>3</span><b><i style="width:4.5%"></i></b><em>21</em></div><div><span>2</span><b><i style="width:2.8%"></i></b><em>13</em></div><div><span>1</span><b><i style="width:1.7%"></i></b><em>8</em></div></div>
+        <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Cafeter%C3%ADa+Mirka+Calle+Pedro+Duro+12+Gij%C3%B3n" target="_blank" rel="noopener">Ver todas en Google Maps</a>
+      </div>
+      <div>
+        <div class="rtrack" id="rtrack"><figure class="rcard"><div class="stars" aria-label="5 de 5">★★★★★</div><blockquote>Es un lugar súper agradable y tanto los dueños como la tercera persona que trabaja en la cafetería son encantadores. Hoy probamos bizcochos y una tarta para merendar. Riquísimos.</blockquote><figcaption>Paula A.<span>Reseña en Google</span></figcaption></figure><figure class="rcard"><div class="stars" aria-label="5 de 5">★★★★★</div><blockquote>Ya sea para tomar una caña (perfectamente servida) o tomar un café con una porción de tarta o bizcocho, la mejor opción en el centro de Gijón. Mirka es una cocinera excelente y los postres son siempre impresionantes.</blockquote><figcaption>Toni T.<span>Reseña en Google</span></figcaption></figure><figure class="rcard"><div class="stars" aria-label="5 de 5">★★★★★</div><blockquote>Paré por casualidad y qué sorpresa más buena! Son muy amables, se esforzaron en hacer mi café como yo quería y eso se agradece mucho.</blockquote><figcaption>Sara M.<span>Reseña en Google</span></figcaption></figure><figure class="rcard"><div class="stars" aria-label="5 de 5">★★★★★</div><blockquote>La repostería es deliciosa y está muy bien de precio. Siempre que estoy por la zona desayuno aquí.</blockquote><figcaption>Verónica M.<span>Reseña en Google</span></figcaption></figure><figure class="rcard"><div class="stars" aria-label="5 de 5">★★★★★</div><blockquote>Es la primera vez que voy y me llevo una grata sorpresa. Súper amables. Me han ofrecido una tostada a mi gusto y sobre todo con pan sin gluten, algo que agradezco millones.</blockquote><figcaption>Laia R.<span>Reseña en Google</span></figcaption></figure><figure class="rcard"><div class="stars" aria-label="5 de 5">★★★★★</div><blockquote>Siempre que venimos a Gijón desayunamos aquí, el ambiente y la atención son un 10 y los desayunos también.</blockquote><figcaption>Alicia M.<span>Reseña en Google</span></figcaption></figure><figure class="rcard"><div class="stars" aria-label="5 de 5">★★★★★</div><blockquote>Trato mejor es muy difícil… los dulces hechos allí mismo son alucinantes!</blockquote><figcaption>Nicolás M.<span>Reseña en Google</span></figcaption></figure></div>
+        <p class="hint">Desliza para leer más →</p>
+        <p class="fine">Extractos de reseñas públicas de Google Maps (consultadas el 21/12/2026). Nombres abreviados.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="block story">
     <div class="wrap reveal">
       <p>Un café rápido, una sobremesa con tarta, o <em>comida y dulces por encargo</em>.</p>
     </div>
   </section>
 
-  <section class="block visit" id="visita">
+  <section class="block visit tint" id="visita">
     <div class="wrap split">
       <div>
         <span class="label eyebrow">Visítanos</span>
