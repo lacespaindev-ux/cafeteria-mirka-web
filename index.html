@@ -103,6 +103,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .book .alt{font-size:.9rem;color:var(--dim)}
 .book .msg{font-size:.85rem;color:var(--accent);min-height:1.2em}
 
+.opts{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:4px 0 0;border:0}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label{font:400 .92rem/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:12px 20px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.opts label:hover{border-color:var(--ink)}
+.opts input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts input:focus-visible+label{outline:2px solid var(--accent);outline-offset:3px}
+.order #dirw[hidden]{display:none}
+.order .tip{font-size:.85rem;color:var(--dim);margin-top:-18px}
+
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
@@ -125,6 +134,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <nav aria-label="Principal">
       <a href="#carta">Carta</a>
       <a href="#reservar">Reservar</a>
+      <a href="#encargos">Encargos</a>
       <a href="#visita">Visita</a>
     </nav>
   </div>
@@ -139,6 +149,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="links">
       <a class="link" href="#carta">Ver la carta</a>
       <a class="link" href="#reservar">Reservar mesa</a>
+      <a class="link" href="#encargos">Hacer un encargo</a>
     </div>
   </section>
 
@@ -276,6 +287,54 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
   </section>
 
+  <section class="block book order" id="encargos">
+    <div class="wrap split">
+      <div>
+        <h2>Encargos</h2>
+        <p>Tartas, dulces y comidas por encargo. Para recoger en Mirka o para que te lo llevemos a casa.</p>
+      </div>
+      <div>
+        <form id="ef" novalidate>
+          <div class="f">
+            <label for="enombre">Nombre</label>
+            <input id="enombre" type="text" autocomplete="given-name" placeholder="¿A nombre de quién?" required>
+          </div>
+          <div class="f">
+            <span class="lbl" id="tlbl">¿Qué quieres encargar?</span>
+            <div class="opts" role="radiogroup" aria-labelledby="tlbl">
+              <input type="radio" name="tipo" id="t1" value="Tarta" checked><label for="t1">Tarta</label>
+              <input type="radio" name="tipo" id="t2" value="Dulces"><label for="t2">Dulces</label>
+              <input type="radio" name="tipo" id="t3" value="Comida"><label for="t3">Comida</label>
+              <input type="radio" name="tipo" id="t4" value="Otro"><label for="t4">Otro</label>
+            </div>
+          </div>
+          <div class="f">
+            <label for="detalle">Cuéntanos qué y cuánto</label>
+            <input id="detalle" type="text" placeholder="Ej. tarta de chocolate para 8" required>
+          </div>
+          <div class="f">
+            <label for="efecha">Para el día</label>
+            <input id="efecha" type="date" required>
+          </div>
+          <div class="f">
+            <span class="lbl" id="llbl">Cómo lo quieres</span>
+            <div class="opts" role="radiogroup" aria-labelledby="llbl">
+              <input type="radio" name="entrega" id="e1" value="Recoger en tienda" checked><label for="e1">Recoger en tienda</label>
+              <input type="radio" name="entrega" id="e2" value="Envío a domicilio"><label for="e2">Envío a casa</label>
+            </div>
+          </div>
+          <div class="f" id="dirw" hidden>
+            <label for="dir">Dirección de entrega</label>
+            <input id="dir" type="text" autocomplete="street-address" placeholder="Calle, número, piso">
+          </div>
+          <p class="msg" id="emsg" role="status"></p>
+          <button class="send" type="submit">Hacer el encargo por WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="alt">Mirka te confirmará disponibilidad, precio y, si lo quieres a casa, si llega a tu zona.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section class="block story">
     <div class="wrap reveal">
       <p>Un café rápido, una sobremesa con tarta, o <em>comida y dulces por encargo</em>.</p>
@@ -361,6 +420,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     if(!nombre||!fecha.value||!hora.value){msg.textContent='Falta el nombre, el día o la hora.';return}
     var dia=fecha.value.split('-').reverse().join('/');
     var txt='Hola, Mirka. Quería reservar mesa:\n• Nombre: '+nombre+'\n• Día: '+dia+'\n• Hora: '+hora.value+'\n• Personas: '+np+'\n¿Me confirmáis? ¡Gracias!';
+    msg.textContent='Abriendo WhatsApp…';
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
+})();
+(function(){
+  /* encargos por WhatsApp */
+  var WA='34664693378',f=document.getElementById('ef'),msg=document.getElementById('emsg'),
+      fecha=document.getElementById('efecha'),dirw=document.getElementById('dirw'),dir=document.getElementById('dir');
+  var hoy=new Date(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date())+'T12:00:00');
+  fecha.min=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(hoy);
+  function val(n){var r=f.querySelector('input[name='+n+']:checked');return r?r.value:''}
+  f.addEventListener('change',function(){dirw.hidden=val('entrega')!=='Envío a domicilio';msg.textContent=''});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nombre=document.getElementById('enombre').value.trim(),det=document.getElementById('detalle').value.trim(),dom=val('entrega')==='Envío a domicilio',d=dir.value.trim();
+    if(!nombre||!det||!fecha.value){msg.textContent='Falta el nombre, qué quieres o para qué día.';return}
+    if(dom&&!d){msg.textContent='Indica la dirección de entrega.';return}
+    var txt='Hola, Mirka. Quería hacer un encargo:\n• Nombre: '+nombre+'\n• Encargo: '+val('tipo')+' — '+det+'\n• Para el día: '+fecha.value.split('-').reverse().join('/')+'\n• Entrega: '+val('entrega')+(dom?' ('+d+')':'')+'\n¿Me confirmáis disponibilidad y precio? ¡Gracias!';
     msg.textContent='Abriendo WhatsApp…';
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
   });
