@@ -8,7 +8,7 @@ Datos tomados de fuentes públicas (pendientes de confirmar con Mirka antes de p
 
 Pensada para móvil: menú arriba a la derecha, carta deslizable por categorías y loader de entrada (se salta con #carta). Incluye "abierto ahora" (hora de Madrid), Instagram @cafeteriamirka y reservas y encargos (recoger en tienda o envío a casa) que abren WhatsApp (wa.me/34664693378) con el mensaje preparado; el número sale de fuentes públicas y hay que confirmar que es el WhatsApp de Mirka.
 
-Pendiente: horario del domingo, precios de café y dulces, WhatsApp oficial y fotos reales. Las dos imágenes se han generado para ilustrar la propuesta.
+Pendiente: horario del domingo, precios de café y dulces, WhatsApp oficial y fotos reales. La imagen del tiramisú está generada con IA y recortada (PNG/WebP con transparencia).
 
 ## Datos a confirmar con Mirka
 - Precios con fuente: carta.menu (platos, bebidas) y una reseña de Tripadvisor (café con leche y rosquilla, 1,70 €).
