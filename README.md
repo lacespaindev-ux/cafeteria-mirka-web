@@ -6,4 +6,6 @@ Datos tomados de fuentes públicas (pendientes de confirmar con Mirka antes de p
 - Carta y precios: https://carta.menu/restaurants/gijon/mirka/menu
 - Dirección, teléfono (664 69 33 78) y horario: https://www.foodyas.com/ES/Gij%C3%B3n/101405285686582/Cafeter%C3%ADa-Mirka
 
-Pendiente: horario del domingo, precios de café y dulces, Instagram/WhatsApp oficial y fotos reales. Las dos imágenes se han generado para ilustrar la propuesta.
+Incluye "abierto ahora" (hora de Madrid), Instagram @cafeteriamirka y reservas que abren WhatsApp (wa.me/34664693378) con el mensaje preparado; el número sale de fuentes públicas y hay que confirmar que es el WhatsApp de Mirka.
+
+Pendiente: horario del domingo, precios de café y dulces, WhatsApp oficial y fotos reales. Las dos imágenes se han generado para ilustrar la propuesta.
