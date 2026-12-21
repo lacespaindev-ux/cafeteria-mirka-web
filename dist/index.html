@@ -60,13 +60,16 @@ section,.block{scroll-margin-top:84px}
 .link{font-size:.95rem;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;transition:opacity .2s}
 .link:hover{opacity:.55}
 
-.photo{padding-bottom:clamp(64px,10vw,130px)}
-.photo .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}
-.photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.photo figcaption{margin-top:14px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:0;margin-top:22px}
+.hero-top h1{margin:0;font-size:clamp(2.6rem,12.5vw,8rem);flex:none;position:relative;z-index:1}
+.blend{margin:0 calc(-1*var(--pad)) 0 -2vw;flex:1 1 0;min-width:0;max-width:440px;position:relative}
+.blend img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 62%;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 56%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 56%,transparent 100%)}
+.blend figcaption{position:absolute;right:calc(var(--pad) + 2px);bottom:6%;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+@media(min-width:900px){.blend{margin-right:0}.blend figcaption{right:6%}}
 
 section.block{border-top:1px solid var(--line);padding-block:clamp(56px,9vw,112px)}
 .split>div{min-width:0}
+.eyebrow{display:block;margin-bottom:16px}
 .split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,6vw,96px)}
 .split>div:first-child p{margin-top:18px;color:var(--dim);max-width:28ch;font-size:.95rem}
 
@@ -92,31 +95,52 @@ section.block{border-top:1px solid var(--line);padding-block:clamp(56px,9vw,112p
 .story p{font-family:var(--serif);font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.3;letter-spacing:-.02em;max-width:26ch}
 .story p em{color:var(--accent)}
 
-dl.hours{margin:22px 0 0}
+dl.hours{margin:14px 0 0}
 dl.hours div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
 dl.hours dt{color:var(--dim)}
 dl.hours dd{margin:0;font-variant-numeric:tabular-nums}
 .addr{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.25;letter-spacing:-.02em;margin-top:18px}
 .visit .links{margin-top:30px;display:flex;gap:28px;flex-wrap:wrap}
 
-footer{border-top:1px solid var(--line);padding-block:36px 48px;font-size:.82rem;color:var(--dim)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.map{border-radius:26px;overflow:hidden;background:#ebe6dd;aspect-ratio:4/3;max-height:420px;width:100%}
+.map iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(1) sepia(.12) contrast(.94) brightness(1.02)}
+.visit .addr{margin-top:30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 40px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-size:.95rem;transition:background .2s,color .2s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.pill.fill{background:var(--ink);color:var(--bg)}
+.pill.fill:hover{opacity:.85}
+.pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.hcard{padding:clamp(22px,4vw,34px)}
+dl.hours div.hoy dt{color:var(--ink)}
+dl.hours div.hoy dt::after{content:" · hoy";color:var(--accent)}
+dl.hours div.hoy dd{font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:44px 52px;color:var(--dim);font-size:.82rem}
+footer .wrap{display:grid;gap:26px;justify-items:start}
+footer .fb{font:400 2rem/1 var(--serif);letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+.soc{display:flex;gap:12px}
+.soc a{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.soc a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.soc a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.soc svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:760px){footer .wrap{grid-template-columns:1fr auto;align-items:end}footer .wrap>p{grid-column:1/-1}}
 
-.state{margin-top:34px;display:inline-flex;align-items:center;gap:10px;font-size:.9rem;text-decoration:none;color:var(--ink)}
+.state{margin:0 auto 38px;width:max-content;max-width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.9rem;text-decoration:none;color:var(--ink)}
 .state i{width:8px;height:8px;border-radius:50%;background:#b9b1a7;flex:none}
 .state.open i{background:#2f9a62;animation:ping 2s infinite}
 .state.closed i{background:#c4553f}
 .state small{color:var(--dim);font-size:.9rem}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,154,98,.55)}70%,100%{box-shadow:0 0 0 8px rgba(47,154,98,0)}}
 
-.book form{display:grid;gap:34px;max-width:620px}
+.card{--line:#ddd5c8;background:#f3efe8;border-radius:26px;padding:clamp(24px,5vw,46px)}
+.book form{display:grid;gap:34px}
 .book .row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .book .f{display:flex;flex-direction:column;gap:6px}
 .book label,.book .lbl{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
 .book input,.book select{font:inherit;font-family:var(--serif);font-size:1.3rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:8px 0;width:100%;appearance:none;-webkit-appearance:none}
 .book input::placeholder{color:#b9b1a7}
 .book input:focus,.book select:focus{outline:0;border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
-.book select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231f1b18' stroke-width='1.3'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center}
+.book select{padding-right:24px;text-overflow:ellipsis;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231f1b18' stroke-width='1.3'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 4px center}
 .step{display:flex;align-items:center;gap:22px;padding:4px 0}
 .step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer;transition:background .2s,color .2s}
 .step button:hover{background:var(--ink);color:var(--bg)}
@@ -131,11 +155,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 .opts{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:4px 0 0;border:0}
 .opts input{position:absolute;opacity:0;width:1px;height:1px}
-.opts label{font:400 .92rem/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:12px 20px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.opts label{font:400 .92rem/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:12px 20px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .opts label:hover{border-color:var(--ink)}
 .opts input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .opts input:focus-visible+label{outline:2px solid var(--accent);outline-offset:3px}
 .order #dirw[hidden]{display:none}
+.chosen{list-style:none;margin:2px 0 0;padding:0}
+.chosen li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.12rem}
+.chosen li b{font-weight:400;color:var(--dim);font-family:var(--sans);font-size:.95rem;margin-right:8px}
+.chosen button{border:0;background:none;color:var(--dim);font-size:1.1rem;padding:6px 10px;margin-right:-10px;cursor:pointer}
+.empty{font-size:.9rem;color:var(--dim);margin:4px 0 0}
+.pick{justify-self:start;align-self:flex-start;margin-top:12px;font:400 .92rem/1 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:999px;padding:13px 22px;cursor:pointer;transition:background .2s,color .2s}
+.pick:hover{background:var(--ink);color:var(--bg)}
+.pick:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:100%;height:100%;max-height:100%;margin:0;flex-direction:column}
+dialog[open]{display:flex;animation:up .35s ease}
+dialog::backdrop{background:rgba(31,27,24,.4)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(min-width:760px){dialog{max-width:560px;height:min(88vh,760px);margin:auto;border-radius:18px}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad) 14px;border-bottom:1px solid var(--line)}
+.dh b{font:400 1.5rem var(--serif);letter-spacing:-.02em}
+.dh .x{border:0;background:none;font-size:1.2rem;width:44px;height:44px;margin-right:-12px;cursor:pointer;color:var(--ink)}
+.dl{flex:1;overflow-y:auto;padding:6px var(--pad) 24px;-webkit-overflow-scrolling:touch}
+.dl h4{margin:30px 0 4px;font:400 .75rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.dl .it{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dl .it .t{min-width:0;font-family:var(--serif);font-size:1.12rem;line-height:1.25}
+.dl .it .t small{display:block;font:400 .85rem var(--sans);color:var(--dim)}
+.dl .st{display:flex;align-items:center;gap:6px;flex:none}
+.dl .st button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.dl .st button:hover{border-color:var(--ink)}
+.dl .st output{min-width:1.6ch;text-align:center;font-family:var(--serif);font-size:1.2rem;color:var(--dim)}
+.dl .it.on .st output{color:var(--ink)}
+.dl .it.on .st button:last-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.df{padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.df .send{width:100%;justify-content:center}
 .order .tip{font-size:.85rem;color:var(--dim);margin-top:-18px}
 
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s ease,visibility .6s}
@@ -152,6 +205,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 
 @media(max-width:760px){
+  .book .row{gap:18px}
+  .book input,.book select{font-size:1.15rem}
   .split{grid-template-columns:minmax(0,1fr);gap:32px}
   .split>div:first-child p{max-width:none}
   nav{gap:18px}
@@ -180,25 +235,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </nav>
   <div class="foot">
     <a href="https://www.instagram.com/cafeteriamirka/" target="_blank" rel="noopener">@cafeteriamirka</a>
+    <a href="https://www.facebook.com/101405285686582" target="_blank" rel="noopener">Facebook</a>
     <a href="tel:+34664693378">664 69 33 78</a>
   </div>
 </div>
 
 <main>
   <section class="hero wrap">
-    <p class="label">Pedro Duro · Gijón</p>
-    <h1 style="margin-top:22px">Cafetería<br>Mirka</h1>
-    <p class="lead">Café, cocina casera, crepes y algo dulce. En el centro de Gijón.</p>
     <a class="state" href="#visita" id="state"><i></i><span id="estado">Horario</span><small id="hasta"></small></a>
-  </section>
-
-  <figure class="photo wrap reveal" style="margin-block:0">
-    <div class="grid">
-      <img src="rosquillas.webp" width="830" height="830" alt="Rosquillas con azúcar sobre un plato" loading="eager">
-      <img src="tiramisu.webp" width="830" height="830" alt="Tiramisú con una taza de café" loading="lazy">
+    <p class="label">Pedro Duro · Gijón</p>
+    <div class="hero-top">
+      <h1>Cafetería<br>Mirka</h1>
+      <figure class="blend"><img src="tiramisu.webp" width="830" height="830" alt="Tiramisú con una taza de café" fetchpriority="high"><figcaption>Imagen ilustrativa</figcaption></figure>
     </div>
-    <figcaption class="label">Imágenes ilustrativas generadas para la propuesta</figcaption>
-  </figure>
+    <p class="lead">Café, cocina casera, crepes y algo dulce. En el centro de Gijón.</p>
+  </section>
 
   <section class="block" id="carta" >
     <div class="wrap split">
@@ -209,10 +260,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div>
         <div class="tabs" role="tablist" aria-label="Categorías de la carta" id="tabs"><button type="button" role="tab" id="tab0" aria-controls="pn0" aria-selected="true">Café y dulce</button><button type="button" role="tab" id="tab1" aria-controls="pn1" aria-selected="false">Para compartir</button><button type="button" role="tab" id="tab2" aria-controls="pn2" aria-selected="false">Ensaladas</button><button type="button" role="tab" id="tab3" aria-controls="pn3" aria-selected="false">Especialidades</button><button type="button" role="tab" id="tab4" aria-controls="pn4" aria-selected="false">Crepes</button><button type="button" role="tab" id="tab5" aria-controls="pn5" aria-selected="false">Bocadillos</button><button type="button" role="tab" id="tab6" aria-controls="pn6" aria-selected="false">Bebidas</button></div>
         <div class="slides" id="slides"><div class="panel cat" id="pn0" role="tabpanel" aria-labelledby="tab0"><h3>Café y dulce</h3><ul>
-            <li><span class="n">Café</span></li>
-            <li><span class="n">Rosquillas</span></li>
-            <li><span class="n">Tiramisú</span></li>
-            <li><span class="n">Tarta de tres chocolates</span></li>
+            <li><span class="n">Café con leche y rosquilla</span><span class="p">1,70 €</span></li>
+            <li><span class="n">Café</span><span class="p">1,30 €</span></li>
+            <li><span class="n">Rosquilla</span><span class="p">1,00 €</span></li>
+            <li><span class="n">Tiramisú</span><span class="p">3,50 €</span></li>
+            <li><span class="n">Tarta de tres chocolates</span><span class="p">3,50 €</span></li>
           </ul></div><div class="panel cat" id="pn1" role="tabpanel" aria-labelledby="tab1"><h3>Para compartir</h3><ul>
             <li><span class="n">Patatas bravas</span><span class="p">5 €</span></li>
             <li><span class="n">Patatas allioli</span><span class="p">5 €</span></li>
@@ -259,11 +311,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="block book" id="reservar">
     <div class="wrap split">
       <div>
-        <h2>Reservar</h2>
+        <span class="label eyebrow">Mesa</span><h2>Reservar</h2>
         <p>Cuéntanos cuándo vienes y te confirmamos por WhatsApp.</p>
       </div>
       <div>
-        <form id="rf" novalidate>
+        <div class="card"><form id="rf" novalidate>
           <div class="f">
             <label for="nombre">Nombre</label>
             <input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="¿A nombre de quién?" required>
@@ -289,7 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p class="msg" id="msg" role="status"></p>
           <button class="send" id="send" type="submit">Reservar por WhatsApp <span aria-hidden="true">→</span></button>
           <p class="alt">También puedes llamar al <a href="tel:+34664693378">664 69 33 78</a>. La mesa no está confirmada hasta que Mirka responda.</p>
-        </form>
+        </form></div>
       </div>
     </div>
   </section>
@@ -297,27 +349,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="block book order" id="encargos">
     <div class="wrap split">
       <div>
-        <h2>Encargos</h2>
+        <span class="label eyebrow">Por encargo</span><h2>Encargos</h2>
         <p>Tartas, dulces y comidas por encargo. Para recoger en Mirka o para que te lo llevemos a casa.</p>
       </div>
       <div>
-        <form id="ef" novalidate>
+        <div class="card"><form id="ef" novalidate>
           <div class="f">
             <label for="enombre">Nombre</label>
             <input id="enombre" type="text" autocomplete="given-name" placeholder="¿A nombre de quién?" required>
           </div>
           <div class="f">
-            <span class="lbl" id="tlbl">¿Qué quieres encargar?</span>
-            <div class="opts" role="radiogroup" aria-labelledby="tlbl">
-              <input type="radio" name="tipo" id="t1" value="Tarta" checked><label for="t1">Tarta</label>
-              <input type="radio" name="tipo" id="t2" value="Dulces"><label for="t2">Dulces</label>
-              <input type="radio" name="tipo" id="t3" value="Comida"><label for="t3">Comida</label>
-              <input type="radio" name="tipo" id="t4" value="Otro"><label for="t4">Otro</label>
-            </div>
+            <span class="lbl" id="plb">Productos</span>
+            <ul class="chosen" id="chosen" aria-live="polite"></ul>
+            <p class="empty" id="chempty">Aún no has elegido nada.</p>
+            <button class="pick" id="pick" type="button">+ Elegir productos</button>
           </div>
           <div class="f">
-            <label for="detalle">Cuéntanos qué y cuánto</label>
-            <input id="detalle" type="text" placeholder="Ej. tarta de chocolate para 8" required>
+            <label for="detalle">Algo más (opcional)</label>
+            <input id="detalle" type="text" placeholder="Ej. para 8 personas, sin nueces">
           </div>
           <div class="f">
             <label for="efecha">Para el día</label>
@@ -337,7 +386,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p class="msg" id="emsg" role="status"></p>
           <button class="send" type="submit">Hacer el encargo por WhatsApp <span aria-hidden="true">→</span></button>
           <p class="alt">Mirka te confirmará disponibilidad, precio y, si lo quieres a casa, si llega a tu zona.</p>
-        </form>
+        </form></div>
       </div>
     </div>
   </section>
@@ -351,34 +400,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section class="block visit" id="visita">
     <div class="wrap split">
       <div>
+        <span class="label eyebrow">Visítanos</span>
         <h2>Visita</h2>
+        <p>En el centro de Gijón, en la calle Pedro Duro.</p>
       </div>
       <div>
-        <p class="label">Dónde</p>
-        <p class="addr">Calle Pedro Duro, 12<br>33206 Gijón, Asturias</p>
-        <div class="links">
-          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Cafeter%C3%ADa+Mirka+Calle+Pedro+Duro+12+Gij%C3%B3n">Cómo llegar</a>
-          <a class="link" href="tel:+34664693378">664 69 33 78</a>
-          <a class="link" href="https://www.instagram.com/cafeteriamirka/" target="_blank" rel="noopener">@cafeteriamirka</a>
+        <div class="map">
+          <iframe title="Mapa: Cafetería Mirka, Calle Pedro Duro 12, Gijón" src="https://www.google.com/maps?q=Cafeter%C3%ADa+Mirka,+Calle+Pedro+Duro+12,+Gij%C3%B3n&amp;hl=es&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
-
-        <p class="label" style="margin-top:56px">Horario</p>
-        <dl class="hours">
-          <div><dt>Lunes a jueves</dt><dd>09:00 – 22:00</dd></div>
-          <div><dt>Viernes</dt><dd>09:00 – 23:00</dd></div>
-          <div><dt>Sábado</dt><dd>09:30 – 23:00</dd></div>
-          <div><dt>Domingo</dt><dd>Por confirmar</dd></div>
-        </dl>
-        <p class="fine">Horario orientativo; puede variar en festivos.</p>
+        <p class="addr">Calle Pedro Duro, 12<br>33206 Gijón, Asturias</p>
+        <div class="cta">
+          <a class="pill fill" href="https://www.google.com/maps/search/?api=1&amp;query=Cafeter%C3%ADa+Mirka+Calle+Pedro+Duro+12+Gij%C3%B3n" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="pill" href="tel:+34664693378">Llamar</a>
+        </div>
+        <div class="card hcard">
+          <span class="label">Horario</span>
+          <dl class="hours">
+            <div data-d="1 2 3 4"><dt>Lunes a jueves</dt><dd>09:00 – 22:00</dd></div>
+            <div data-d="5"><dt>Viernes</dt><dd>09:00 – 23:00</dd></div>
+            <div data-d="6"><dt>Sábado</dt><dd>09:30 – 23:00</dd></div>
+            <div data-d="0"><dt>Domingo</dt><dd>Por confirmar</dd></div>
+          </dl>
+          <p class="fine" style="margin-top:16px">Horario orientativo; puede variar en festivos.</p>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
+<dialog id="dlg" aria-label="Elegir productos">
+  <div class="dh"><b>Elige tus productos</b><button class="x" id="dx" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="dl" id="dlist"></div>
+  <div class="df"><button class="send" id="done" type="button">Listo</button></div>
+</dialog>
+
 <footer>
   <div class="wrap">
-    <span>Cafetería Mirka · Calle Pedro Duro, 12 · Gijón</span>
-    <span><a href="https://www.instagram.com/cafeteriamirka/" target="_blank" rel="noopener">Instagram</a> · Diseño de muestra por <a href="https://lacedev.com/webs.html">Lace</a></span>
+    <div>
+      <a class="fb" href="#" aria-label="Cafetería Mirka, inicio">mirka.</a>
+      <p style="margin:10px 0 0">Calle Pedro Duro, 12 · Gijón</p>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/cafeteriamirka/" target="_blank" rel="noopener" aria-label="Instagram de Cafetería Mirka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+      <a href="https://www.facebook.com/101405285686582" target="_blank" rel="noopener" aria-label="Facebook de Cafetería Mirka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.5h-2.2A3.8 3.8 0 0 0 9 7.3V10H6.5v3.5H9V21h3.8v-7.5h2.6l.6-3.5h-3.2V7.6c0-.6.4-1.1 1.1-1.1H15z"/></svg></a>
+    </div>
+    <p>Diseño de muestra por <a href="https://lacedev.com/webs.html">Lace</a></p>
   </div>
 </footer>
 
@@ -393,6 +459,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:(+p.hour%24)*60+ +p.minute,iso:p.year+'-'+p.month+'-'+p.day};
   }
 
+  document.querySelectorAll('dl.hours div').forEach(function(r){if(r.dataset.d.split(' ').indexOf(String(ahora().d))>-1)r.classList.add('hoy')});
   /* abierto ahora (hora de Madrid) */
   var n=ahora(),st=document.getElementById('state'),es=document.getElementById('estado'),ha=document.getElementById('hasta'),t=H[n.d];
   if(!t){st.className='state';es.textContent='Hoy: horario por confirmar'}
@@ -474,19 +541,50 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   fit();
 })();
 (function(){
-  /* encargos por WhatsApp */
+  /* encargos por WhatsApp, con selector de productos leído de la carta */
   var WA='34664693378',f=document.getElementById('ef'),msg=document.getElementById('emsg'),
-      fecha=document.getElementById('efecha'),dirw=document.getElementById('dirw'),dir=document.getElementById('dir');
-  var hoy=new Date(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date())+'T12:00:00');
-  fecha.min=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(hoy);
+      fecha=document.getElementById('efecha'),dirw=document.getElementById('dirw'),dir=document.getElementById('dir'),
+      dlg=document.getElementById('dlg'),dlist=document.getElementById('dlist'),chosen=document.getElementById('chosen'),
+      chempty=document.getElementById('chempty'),pick=document.getElementById('pick');
+  var cats=[].slice.call(document.querySelectorAll('#slides .panel')).map(function(p){
+    return {t:p.querySelector('h3').textContent,items:[].slice.call(p.querySelectorAll('li')).map(function(li){
+      var d=li.querySelector('.d'),n=li.querySelector('.n'),pr=li.querySelector('.p');
+      var name=[].slice.call(n.childNodes).filter(function(x){return x.nodeType===3}).map(function(x){return x.textContent}).join('').trim();
+      return {n:name,d:d?d.textContent:'',p:pr?pr.textContent:'',q:0}})};
+  });
+  function esc(x){return x.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  dlist.innerHTML=cats.map(function(c,ci){return '<h4>'+esc(c.t)+'</h4>'+c.items.map(function(it,ii){
+    return '<div class="it" data-c="'+ci+'" data-i="'+ii+'"><div class="t">'+esc(it.n)+'<small>'+esc((it.p+(it.d?' · '+it.d:'')).trim())+'</small></div><div class="st"><button type="button" data-m="-1" aria-label="Quitar '+esc(it.n)+'">−</button><output>0</output><button type="button" data-m="1" aria-label="Añadir '+esc(it.n)+'">+</button></div></div>'}).join('')}).join('');
+  function sel(){var o=[];cats.forEach(function(c){c.items.forEach(function(i){if(i.q)o.push(i)})});return o}
+  function draw(){
+    var o=sel();
+    chosen.innerHTML=o.map(function(i){return '<li><span><b>'+i.q+' ×</b>'+esc(i.n)+'</span></li>'}).join('');
+    chempty.hidden=o.length>0;pick.textContent=o.length?'Editar productos':'+ Elegir productos';
+    document.getElementById('done').textContent=o.length?'Listo · '+o.reduce(function(a,i){return a+i.q},0)+' elegidos':'Listo';
+  }
+  dlist.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var row=b.closest('.it'),it=cats[row.dataset.c].items[row.dataset.i];
+    it.q=Math.max(0,Math.min(20,it.q+Number(b.dataset.m)));row.querySelector('output').textContent=it.q;row.classList.toggle('on',it.q>0);draw();msg.textContent='';
+  });
+  function open(){document.body.style.overflow='hidden';dlg.showModal()}
+  function close(){dlg.close()}
+  pick.addEventListener('click',open);
+  document.getElementById('done').addEventListener('click',close);
+  document.getElementById('dx').addEventListener('click',close);
+  dlg.addEventListener('close',function(){document.body.style.overflow='';pick.focus()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+  draw();
+
+  var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());
+  fecha.min=hoy;
   function val(n){var r=f.querySelector('input[name='+n+']:checked');return r?r.value:''}
-  f.addEventListener('change',function(){dirw.hidden=val('entrega')!=='Envío a domicilio';msg.textContent=''});
+  f.addEventListener('change',function(e){if(e.target.name==='entrega'){dirw.hidden=val('entrega')!=='Envío a domicilio'}msg.textContent=''});
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var nombre=document.getElementById('enombre').value.trim(),det=document.getElementById('detalle').value.trim(),dom=val('entrega')==='Envío a domicilio',d=dir.value.trim();
-    if(!nombre||!det||!fecha.value){msg.textContent='Falta el nombre, qué quieres o para qué día.';return}
+    var nombre=document.getElementById('enombre').value.trim(),det=document.getElementById('detalle').value.trim(),o=sel(),dom=val('entrega')==='Envío a domicilio',d=dir.value.trim();
+    if(!nombre||!fecha.value||(!o.length&&!det)){msg.textContent='Falta el nombre, el día o elegir qué quieres encargar.';return}
     if(dom&&!d){msg.textContent='Indica la dirección de entrega.';return}
-    var txt='Hola, Mirka. Quería hacer un encargo:\n• Nombre: '+nombre+'\n• Encargo: '+val('tipo')+' — '+det+'\n• Para el día: '+fecha.value.split('-').reverse().join('/')+'\n• Entrega: '+val('entrega')+(dom?' ('+d+')':'')+'\n¿Me confirmáis disponibilidad y precio? ¡Gracias!';
+    var txt='Hola, Mirka. Quería hacer un encargo:\n• Nombre: '+nombre+'\n• Productos:'+(o.length?o.map(function(i){return '\n   - '+i.q+' × '+i.n}).join(''):' (ver detalle)')+(det?'\n• Detalle: '+det:'')+'\n• Para el día: '+fecha.value.split('-').reverse().join('/')+'\n• Entrega: '+val('entrega')+(dom?' ('+d+')':'')+'\n¿Me confirmáis disponibilidad y precio? ¡Gracias!';
     msg.textContent='Abriendo WhatsApp…';
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
   });
